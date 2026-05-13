@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodShare - Donate Surplus Food</title>
+  <style>
+    :root {
+      --primary-color:#4caf50;
+      --secondary-color: #FF9800;
+      --accent-color: #2196F3;
+      --text-color: #333;
+      --light-color: #f5f5f5;
+      --shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: var(--light-color);
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header {
+      background-color: white;
+      box-shadow: var(--shadow);
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 24px;
+      color: var(--primary-color);
+    }
+    
+    .logo svg {
+      margin-right: 10px;
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+    
+    .cta-button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+      box-shadow: var(--shadow);
+    }
+    
+    .cta-button:hover {
+      background-color: #3d8b40;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    
+    .hero {
+      padding-top: 120px;
+      padding-bottom: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      max-width: 600px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .highlight {
+      color: var(--primary-color);
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    
+    .food-animation {
+      position: absolute;
+      top: 80%;
+      left: 80%;
+      transform: translateY(-50%);
+      width: 50%;
+      height: 100%;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 60px;
+      text-align: center;
+    }
+    
+    .stat-item {
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      flex: 1;
+      margin: 0 10px;
+      transition: transform 0.3s;
+    }
+    
+    .stat-item:hover {
+      transform: translateY(-10px);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+    
+    .how-it-works {
+      padding: 100px 0;
+      text-align: center;
+    }
+    
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+      text-align: center;
+    }
+    
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+    
+    .step {
+      flex: 1;
+      margin: 0 15px;
+      padding: 30px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    
+    .step:hover {
+      transform: scale(1.05);
+    }
+    
+    .step-number {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 80px;
+      height: 80px;
+      background-color: var(--accent-color);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+      opacity: 0.8;
+    }
+    
+    .step h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+    
+    .impact {
+      padding: 100px 0;
+      background-color: #f0f8f0;
+      text-align: center;
+    }
+    
+    .testimonials {
+      padding: 100px 0;
+    }
+    
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .testimonial {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+    
+    .author-image {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 15px;
+      background-color: #ddd;
+      overflow: hidden;
+    }
+    
+    .author-info h4 {
+      margin-bottom: 5px;
+    }
+    
+    .author-info p {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .cta-section {
+      padding: 80px 0;
+      background-color: var(--primary-color);
+      color: white;
+      text-align: center;
+    }
+    
+    .cta-section h2 {
+      margin-bottom: 30px;
+    }
+    
+    .cta-section .cta-button {
+      background-color: white;
+      color: var(--primary-color);
+      font-size: 1.1rem;
+      padding: 15px 30px;
+    }
+    
+    .cta-section .cta-button:hover {
+      background-color: #f0f0f0;
+    }
+    
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 60px 0 30px;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+    
+    .footer-column {
+      flex: 1;
+      margin-right: 30px;
+    }
+    
+    .footer-column h3 {
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    
+    .footer-column ul {
+      list-style: none;
+    }
+    
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-column ul li a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-column ul li a:hover {
+      color: white;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #555;
+      margin-top: 20px;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-content {
+        max-width: 100%;
+        text-align: center;
+      }
+      
+      .food-animation {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        top: 0;
+        transform: none;
+        margin-top: 40px;
+      }
+      
+      .stats, .steps {
+        flex-direction: column;
+      }
+      
+      .stat-item, .step {
+        margin-bottom: 20px;
+      }
+      
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+      }
+      
+      .footer-column {
+        margin-bottom: 30px;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+          Surplus2Serve
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+      <a href="#">About</a>
+      <a href="donate.html">Post</a>
+      <a href="available.html">Available Posts</a>
+      <a href="login.html">Login</a>
+        </div>
+        <button class="cta-button">Donate Now</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Share Your <span class="highlight">Surplus</span>, Feed a <span class="highlight">Community</span></h1>
+        <p>Join thousands of restaurants, grocers, and individuals in reducing food waste while helping those in need. Your surplus food can make a difference today.</p>
+        <button class="cta-button">Start Donating</button>
+      </div>
+      
+      <div class="stats">
+        <div class="stat-item">
+          <div class="stat-number" id="food-saved">0</div>
+          <p>Tons of Food Saved</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="businesses">0</div>
+          <p>Business Partners</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="meals">0</div>
+          <p>Meals Provided</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Register Your Business</h3>
+          <p>Sign up your restaurant, grocery store, or catering service in just a few minutes. Individual donors welcome too!</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>List Your Surplus</h3>
+          <p>Notify us about your available surplus food, including quantity, type, and pickup window.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>We Handle Pickup</h3>
+          <p>Our volunteers or partner organizations will collect the food and ensure it reaches those in need quickly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact" id="impact">
+    <div class="container">
+      <h2>Our Impact</h2>
+      <div id="impact-animation" style="height: 300px; width: 100%;"></div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2>Success Stories</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial">
+          <p class="testimonial-text">"As a restaurant owner, I used to throw away so much perfectly good food. Now with FoodShare, we've reduced our waste by 85% and helped feed over 500 people in our community each month."</p>
+          <div class="testimonial-author">
+            <div class="author-image">
+              <img src="/api/placeholder/50/50" alt="Restaurant Owner">
+            </div>
+            <div class="author-info">
+              <h4>Michael Rodriguez</h4>
+              <p>Fresh Bistro, Owner</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">"The platform is incredibly easy to use. We schedule our donations at the end of each day, and the volunteers are always on time and professional. It's become part of our daily routine."</p>
+          <div class="testimonial-author">
+            <div class="author-image">
+              <img src="/api/placeholder/50/50" alt="Grocery Manager">
+            </div>
+            <div class="author-info">
+              <h4>Sarah Johnson</h4>
+              <p>Green Grocer, Manager</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">"Thanks to the donations we receive through FoodShare, our shelter can now provide three nutritious meals every day to everyone who walks through our doors."</p>
+          <div class="testimonial-author">
+            <div class="author-image">
+              <img src="/api/placeholder/50/50" alt="Shelter Director">
+            </div>
+            <div class="author-info">
+              <h4>James Williams</h4>
+              <p>Hope Shelter, Director</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">"I started donating my catering surplus and was amazed by how simple they made the process. What would have gone to waste is now helping families in need."</p>
+          <div class="testimonial-author">
+            <div class="author-image">
+              <img src="/api/placeholder/50/50" alt="Caterer">
+            </div>
+            <div class="author-info">
+              <h4>Elena Chen</h4>
+              <p>Divine Catering, Owner</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Make a Difference?</h2>
+      <p>Join our growing network of food donors and help us create a world without food waste.</p>
+      <button class="cta-button">Become a Donor Today</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>FoodShare</h3>
+          <p>Our mission is to reduce food waste and fight hunger by connecting surplus food with those who need it most.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#impact">Our Impact</a></li>
+            <li><a href="#testimonials">Success Stories</a></li>
+            <li><a href="#">Become a Volunteer</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#">Donor Guidelines</a></li>
+            <li><a href="#">Food Safety Standards</a></li>
+            <li><a href="#">Partner Organizations</a></li>
+            <li><a href="#">Educational Materials</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><a href="mailto:info@foodshare.org">info@foodshare.org</a></li>
+            <li><a href="tel:+15551234567">+1 (555) 123-4567</a></li>
+            <li><a href="#">Support Center</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2025 FoodShare. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+  <script>
+    // Initialize GSAP
+    gsap.registerPlugin(ScrollTrigger);
+    
+    // Food animation in the hero section
+    const foodItems = [
+      {x: '70%', y: '30%', scale: 0.8, rotation: -15, delay: 0.2},
+      {x: '30%', y: '60%', scale: 0.7, rotation: 25, delay: 0.5},
+      {x: '80%', y: '70%', scale: 0.9, rotation: -5, delay: 0.8},
+      {x: '40%', y: '20%', scale: 0.6, rotation: 10, delay: 1.1},
+      {x: '60%', y: '50%', scale: 0.8, rotation: -20, delay: 1.4},
+    ];
+
+    // Create food animation container
+    const foodAnimation = document.createElement('div');
+    foodAnimation.className = 'food-animation';
+    document.querySelector('.hero .container').appendChild(foodAnimation);
+
+    // Create animated food items
+    const foods = ['🍎', '🥖', '🥗', '🍅', '🥔'];
+    foods.forEach((food, index) => {
+      const foodItem = document.createElement('div');
+      foodItem.style.position = 'absolute';
+      foodItem.style.fontSize = '5rem';
+      foodItem.style.opacity = '0';
+      foodItem.textContent = food;
+      foodAnimation.appendChild(foodItem);
+      
+      // Animate food items
+      gsap.to(foodItem, {
+        opacity: 1,
+        duration: 0.8,
+        x: foodItems[index].x,
+        y: foodItems[index].y,
+        scale: foodItems[index].scale,
+        rotation: foodItems[index].rotation,
+        delay: foodItems[index].delay,
+      });
+      
+      // Add floating animation
+      // Add floating animation
+gsap.to(foodItem, { 
+  y: Math.random() * 30 - 15, 
+  rotation: Math.random() * 20 - 10, 
+  duration: 2 + Math.random() * 2, 
+  repeat: -1, 
+  yoyo: true, 
+  ease: "sine.inOut" 
+});
+
+    });
+    
+    // Animate stats count up
+    function animateValue(id, start, end, duration) {
+      const obj = document.getElementById(id);
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        obj.innerHTML = Math.floor(progress * (end - start) + start).toLocaleString();
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+    
+    // Create intersection observer for stats
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateValue("food-saved", 0, 1250, 2000);
+          animateValue("businesses", 0, 458, 2000);
+          animateValue("meals", 0, 2750000, 2000);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    
+    statsObserver.observe(document.querySelector('.stats'));
+    
+    // Animate steps on scroll
+    gsap.from('.step', {
+      scrollTrigger: {
+        trigger: '.steps',
+        start: 'top 80%',
+      },
+      y: 100,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.3
+    });
+    
+    // Create impact animation
+    const impactContainer = document.getElementById('impact-animation');
+    const impactSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    impactSvg.setAttribute('width', '100%');
+    impactSvg.setAttribute('height', '100%');
+    impactSvg.setAttribute('viewBox', '0 0 1000 300');
+    impactContainer.appendChild(impactSvg);
+    
+    // Create earth
+    const earth = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    earth.setAttribute('cx', '500');
+    earth.setAttribute('cy', '150');
+    earth.setAttribute('r', '100');
+    earth.setAttribute('fill', '#4CAF50');
+    impactSvg.appendChild(earth);
+    
+    // Create earth pattern
+    const pattern = document.createElementNS('http://www.w3.org/2000/svg', 'pattern');
+    pattern.setAttribute('id', 'earth-pattern');
+    pattern.setAttribute('width', '40');
+    pattern.setAttribute('height', '40');
+    pattern.setAttribute('patternUnits', 'userSpaceOnUse');
+    
+    for (let i = 0; i < 5; i++) {
+      const land = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      land.setAttribute('cx', 10 + Math.random() * 20);
+      land.setAttribute('cy', 10 + Math.random() * 20);
+      land.setAttribute('r', 5 + Math.random() * 10);
+      land.setAttribute('fill', '#3d8b40');
+      pattern.appendChild(land);
+    }
+    
+    impactSvg.appendChild(pattern);
+    earth.setAttribute('fill', 'url(#earth-pattern)');
+    
+    // Create food icons
+    const iconPositions = [
+      {x: 200, y: 150, icon: '🍎', delay: 0.2},
+      {x: 250, y: 100, icon: '🥖', delay: 0.5},
+      {x: 300, y: 200, icon: '🥗', delay: 0.8},
+      {x: 350, y: 120, icon: '🍅', delay: 1.1},
+      {x: 220, y: 220, icon: '🥔', delay: 1.4},
+    ];
+    
+    const iconGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    impactSvg.appendChild(iconGroup);
+    
+    // Animation paths
+    iconPositions.forEach((pos, i) => {
+      const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      text.setAttribute('x', pos.x);
+      text.setAttribute('y', pos.y);
+      text.setAttribute('font-size', '30');
+      text.textContent = pos.icon;
+      text.style.opacity = 0;
+      iconGroup.appendChild(text);
+      
+  // Create animate element
+const animate = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+animate.setAttribute('attributeName', 'opacity');
+animate.setAttribute('from', '0');
+animate.setAttribute('to', '1');
+animate.setAttribute('dur', '0.5s');
+animate.setAttribute('begin', `${pos.delay}s`); // Fixed template literal usage
+animate.setAttribute('fill', 'freeze');
+text.appendChild(animate);
+
+      
+      // Create path
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+path.setAttribute('d', `M${pos.x + 15},${pos.y} Q${(pos.x + 500) / 2},${Math.min(pos.y, 150) - 50} ${500},${150}`);
+path.setAttribute('fill', 'none');
+path.setAttribute('stroke', '#FF9800');
+path.setAttribute('stroke-width', '2');
+path.setAttribute('stroke-dasharray', '5,5');
+path.style.opacity = 0;
+impactSvg.insertBefore(path, iconGroup);
+
+      
+      // Animate path
+      const pathAnimate = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+pathAnimate.setAttribute('attributeName', 'opacity');
+pathAnimate.setAttribute('from', '0');
+pathAnimate.setAttribute('to', '0.8');
+pathAnimate.setAttribute('dur', '0.5s');
+pathAnimate.setAttribute('begin', `${pos.delay + 0.3}s`); // Fixed template literal usage
+pathAnimate.setAttribute('fill', 'freeze');
+path.appendChild(pathAnimate);
+
+      
+      // Animate text along path
+      gsap.to(text, {
+        scrollTrigger: {
+          trigger: '#impact-animation',
+          start: 'top 70%',
+        },
+        duration: 1.5,
+        delay: pos.delay + 0.5,
+        onUpdate: function() {
+          const progress = this.progress();
+          const pathPoint = path.getPointAtLength(progress * path.getTotalLength());
+          text.setAttribute('x', pathPoint.x);
+          text.setAttribute('y', pathPoint.y);
+        },
+        onComplete: function() {
+          // Scale up earth slightly when food reaches it
+          gsap.to(earth, {
+            duration: 0.3,
+            attr: { r: 105 },
+            yoyo: true,
+            repeat: 1
+          });
+        }
+      });
+    });
+    
+    // Animate earth rotation
+    gsap.to(earth, {
+      scrollTrigger: {
+        trigger: '#impact-animation',
+        start: 'top 70%',
+      },
+      rotation: 360,
+      transformOrigin: '50% 50%',
+      duration: 60,
+      repeat: -1,
+      ease: "none"
+    });
+    
+    // People icons around the earth
+    const peoplePositions = [
+      {angle: 0, distance: 140},
+      {angle: 45, distance: 140},
+      {angle: 90, distance: 140},
+      {angle: 135, distance: 140},
+      {angle: 180, distance: 140},
+      {angle: 225, distance: 140},
+      {angle: 270, distance: 140},
+      {angle: 315, distance: 140},
+    ];
+    
+    peoplePositions.forEach((pos, i) => {
+      const radians = pos.angle * Math.PI / 180;
+      const x = 500 + Math.cos(radians) * pos.distance;
+      const y = 150 + Math.sin(radians) * pos.distance;
+      
+      const person = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      person.setAttribute('x', x);
+      person.setAttribute('y', y);
+      person.setAttribute('font-size', '20');
+      person.setAttribute('text-anchor', 'middle');
+      person.textContent = '👤';
+      person.style.opacity = 0;
+      impactSvg.appendChild(person);
+      
+      gsap.to(person, {
+        scrollTrigger: {
+          trigger: '#impact-animation',
+          start: 'top 70%',
+        },
+        opacity: 1,
+        duration: 0.5,
+        delay: 2 + i * 0.2
+      });
+      
+      // Add pulsing effect to people
+      gsap.to(person, {
+        scrollTrigger: {
+          trigger: '#impact-animation',
+          start: 'top 70%',
+        },
+        scale: 1.2,
+        duration: 0.8,
+        delay: 2 + i * 0.2,
+        yoyo: true,
+        repeat: 1
+      });
+    });
+    
+    // Testimonials animation
+    gsap.from('.testimonial', {
+      scrollTrigger: {
+        trigger: '.testimonial-grid',
+        start: 'top 80%',
+      },
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      stagger: 0.2
+    });
+    
+    // CTA Button animation
+    gsap.to('.cta-section .cta-button', {
+      scrollTrigger: {
+        trigger: '.cta-section',
+        start: 'top 70%',
+      },
+      scale: 1.1,
+      duration: 0.5,
+      yoyo: true,
+      repeat: 1
+    });
+  </script>
+</body>
+</html>

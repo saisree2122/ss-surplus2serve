@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Surplus2Serve</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Surplus2Serve</h2>
+            <ul>
+                <li><a href="#">🏠 Dashboard</a></li>
+                <li><a href="donate.html">❤️ Donate</a></li>
+                <li><a href="request.html">📦 Request</a></li>
+                <li><a href="inventory.html">📊 Inventory</a></li>
+                <li><a href="#" id="logout">🚪 Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <h1>Welcome, <span id="user-name">User</span>!</h1>
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>💰 Donations Made</h3>
+                    <p id="donation-count">0</p>
+                </div>
+                <div class="stat-box">
+                    <h3>📦 Requests Made</h3>
+                    <p id="request-count">0</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

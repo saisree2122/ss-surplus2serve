@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Surplus2Serve</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>Surplus2Serve</h2>
+        <ul>
+            <li class="active"><i class="fas fa-chart-line"></i> Dashboard</li>
+            <li><i class="fas fa-user"></i> Manage Users</li>
+            <li><i class="fas fa-hand-holding-heart"></i> Donations</li>
+            <li><i class="fas fa-box"></i> Inventory</li>
+            <li><i class="fas fa-sign-out-alt"></i> Logout</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard">
+        <header>
+            <h1>Admin Dashboard</h1>
+            <div class="admin-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Welcome, Admin</span>
+            </div>
+        </header>
+
+        <section class="stats">
+            <div class="card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Total Donations</h3>
+                <p id="total-donations">0</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-user-clock"></i>
+                <h3>Pending Requests</h3>
+                <p id="pending-requests">0</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>Registered NGOs</h3>
+                <p id="registered-ngos">0</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-boxes"></i>
+                <h3>Available Inventory</h3>
+                <p id="available-inventory">0</p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

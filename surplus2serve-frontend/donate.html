@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donations - Surplus2Serve</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary-green: #2E7D32;
+      --accent-orange: #FF9800;
+      --light-green: #81C784;
+      --dark-green: #1B5E20;
+      --background-beige: #FFF3E0;
+      --text-color: #333333;
+      --font-family: 'Roboto', sans-serif;
+    }
+    
+    @keyframes backgroundMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    body {
+      font-family: var(--font-family);
+      background: linear-gradient(45deg, 
+        rgba(46, 125, 50, 0.1), 
+        rgba(255, 152, 0, 0.1), 
+        rgba(129, 199, 132, 0.1)
+      );
+      background-size: 400% 400%;
+      animation: backgroundMove 15s ease infinite;
+      color: var(--text-color);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%232E7D32' fill-opacity='0.05'%3E%3Cpath d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+      z-index: -1;
+    }
+    
+    header {
+      background: rgba(46, 125, 50, 0.9);
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: background 0.3s ease;
+    }
+    
+    header .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+    
+    header nav a {
+      color: #fff;
+      margin-left: 1rem;
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+    
+    header nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--accent-orange);
+      transition: width 0.3s;
+    }
+    
+    header nav a:hover::after {
+      width: 100%;
+    }
+    
+    main {
+      flex: 1;
+      display: flex;
+      padding: 2rem;
+      gap: 2rem;
+    }
+    
+    .donations-container {
+      display: flex;
+      width: 100%;
+      gap: 2rem;
+    }
+    
+    .donation-form, .donation-list {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: box-shadow 0.3s ease;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .donation-form {
+      flex: 1;
+      max-width: 500px;
+    }
+    
+    .donation-list {
+      flex: 1;
+      max-width: 600px;
+      overflow-y: auto;
+      max-height: 70vh;
+    }
+    
+    .donation-form h2, .donation-list h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary-green);
+      position: relative;
+    }
+    
+    .donation-form h2::after, .donation-list h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: 50px;
+      height: 3px;
+      background: var(--accent-orange);
+      transform: translateX(-50%);
+    }
+    
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    form label {
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    form input, 
+    form select, 
+    form textarea {
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.7);
+    }
+    
+    form input:focus, 
+    form select:focus, 
+    form textarea:focus {
+      border-color: var(--primary-green);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+    }
+    
+    .btn {
+      background: var(--accent-orange);
+      color: #fff;
+      padding: 0.75rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn:hover {
+      background: #e68900;
+    }
+    
+    .donation-list-item {
+      background: rgba(46, 125, 50, 0.1);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    
+    .donation-list-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .status-badge {
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    
+    .status-pending {
+      background: #FFC107;
+      color: #000;
+    }
+    
+    .status-approved {
+      background: #4CAF50;
+      color: #fff;
+    }
+    
+    .status-picked-up {
+      background: #2196F3;
+      color: #fff;
+    }
+    
+    .status-delivered {
+      background: #9C27B0;
+      color: #fff;
+    }
+    
+    .donation-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    @media (max-width: 1024px) {
+      main, .donations-container {
+        flex-direction: column;
+      }
+      
+      .donation-form, .donation-list {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Food/Donation Theme -->
+  <header>
+    <div class="logo">🍽️ Surplus2Serve</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Donations</a>
+      <a href="#">Track Donations</a>
+      <a href="#">Profile</a>
+      <a href="#">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Main Donations Section -->
+  <main>
+    <div class="donations-container">
+      <!-- Donation Form -->
+      <div class="donation-form">
+        <h2>Create Donation</h2>
+        <form id="donationForm">
+          <label for="itemName">Item Name</label>
+          <input type="text" id="itemName" name="itemName" placeholder="e.g., Canned Soup" required />
+      
+          <label for="category">Food Category</label>
+          <select id="category" name="category" required>
+            <option value="">Select Food Type</option>
+            <option value="fruits">Fruits</option>
+            <option value="vegetables">Vegetables</option>
+            <option value="cooked_food">Cooked Food</option>
+            <option value="bakery">Bakery Items</option>
+            <option value="dairy">Dairy Products</option>
+            <option value="other">Other</option>
+          </select>
+      
+          <label for="quantity">Quantity</label>
+          <input type="number" id="quantity" name="quantity" min="1" required />
+      
+          <label for="expirationDate">Expiration Date (if applicable)</label>
+          <input type="date" id="expirationDate" name="expirationDate" />
+      
+          <label for="preferredTime">Preferred Pickup Date/Time (optional)</label>
+          <input type="datetime-local" id="preferredTime" name="preferredTime" />
+      
+          <label for="location">Pickup/Drop-off Location</label>
+          <input type="text" id="location" name="location" placeholder="Address or Landmark" required />
+      
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Any additional information"></textarea>
+      
+          <button type="submit" class="btn">Submit Donation</button>
+        </form>
+      </div>
+      <div id="toast" style="
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #4CAF50;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  z-index: 1000;
+  font-weight: bold;
+">
+  Donation cancelled successfully!
+</div>
+
+      <!-- Donation List -->
+      <div class="donation-list">
+        <h2>My Donations</h2>
+        <div id="donationsList">
+          <!-- Donation items will be dynamically added here -->
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+
+  // Check for auth token
+ // const token = localStorage.getItem('authToken');
+  //if (!token) {
+    // Redirect to login page if token doesn't exist
+    //window.location.href = 'login.html'; // change path if needed
+ // }
+
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const donationForm = document.getElementById('donationForm');
+      const donationsList = document.getElementById('donationsList');
+      const token = localStorage.getItem('authToken'); // Make sure token is stored after login
+  
+      // ✅ Toast function
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.style.display = 'block';
+        setTimeout(() => {
+          toast.style.display = 'none';
+        }, 3000);
+      }
+  
+      // Render donations from backend
+      async function renderDonations() {
+        try {
+          const res = await fetch('http://localhost:3000/api/donations', {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const donations = await res.json();
+  
+          donationsList.innerHTML = '';
+          donations.forEach((donation) => {
+            const donationItem = document.createElement('div');
+            donationItem.classList.add('donation-list-item');
+            donationItem.innerHTML = `
+              <div>
+                <strong>${donation.itemName}</strong>
+                <p>${donation.quantity} ${donation.category}</p>
+                <span class="status-badge status-${donation.status.toLowerCase().replace(' ', '-')}">
+                  ${donation.status}
+                </span>
+              </div>
+              <div class="donation-actions">
+                ${donation.status === 'Pending' ? `
+                  <button onclick="cancelDonation('${donation.id}')" class="btn" style="background-color: #F44336; padding: 0.5rem;">Cancel</button>
+                ` : ''}
+              </div>
+            `;
+            donationsList.appendChild(donationItem);
+          });
+        } catch (err) {
+          console.error('Error fetching donations:', err);
+        }
+      }
+  
+      // Submit new donation to backend
+      donationForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+  
+        const newDonation = {
+          itemName: document.getElementById('itemName').value,
+          category: document.getElementById('category').value,
+          quantity: document.getElementById('quantity').value,
+          expirationDate: document.getElementById('expirationDate').value,
+          location: document.getElementById('location').value,
+          notes: document.getElementById('notes').value,
+          status: 'Pending'
+        };
+  
+        try {
+          await fetch('http://localhost:3000/api/donations', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(newDonation)
+          });
+  
+          donationForm.reset();
+          renderDonations();
+          showToast("Donation submitted successfully!");
+        } catch (err) {
+          console.error('Error submitting donation:', err);
+        }
+      });
+  
+      // Cancel donation (DELETE request)
+      window.cancelDonation = async function (donationId) {
+        if (!confirm("Are you sure you want to cancel this donation?")) return;
+  
+        try {
+          await fetch(`http://localhost:3000/api/donations/${donationId}`, {
+            method: 'DELETE',
+            headers: {
+              'Authorization': `Bearer ${token}`
+            }
+          });
+          renderDonations();
+          showToast("Donation cancelled successfully!");
+        } catch (err) {
+          console.error('Error cancelling donation:', err);
+        }
+      };
+  
+      // Initial render
+      renderDonations();
+    });
+  </script>
+  
+  
+  
+</body>
+</html>
